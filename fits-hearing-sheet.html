@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>fit's リニューアル ヒアリングシート|打合せで決めること・宿題の整理</title>
+<!--
+  ============================================================
+  fit's ホームページ リニューアル ヒアリングシート(打合せ用)
+  ------------------------------------------------------------
+  目的:
+    サイト作り直しの「方向性の決定」と「宿題の割り振り」を、
+    夫婦の打合せ1〜2回で終えるためのシートです。
+    ページや要素の細かい抜け漏れチェックは、既存の
+    「サイト仕様チェックリスト(fits-page-spec-checklist.html)」が担当。
+    このシートは 意思決定 と 役割分担 に絞っています。
+  使い方:
+    ・チェック・記入内容は自動で保存されます(この端末のブラウザ内)。
+    ・「印刷 / PDF保存」で紙でも使えます。
+    ・技術寄りの詳細工程は ROADMAP.md(リポジトリ内)を参照。
+  ============================================================
+-->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --base:#FBF8F4; --paper:#fff; --ink:#33302C; --ink-soft:#736A62;
+  --accent:#E8657D; --accent-deep:#C94A63; --gold:#A98B5F;
+  --line:#E7DED3; --line2:#F0E9DF;
+  --ok:#3F9D6B; --okbg:#E8F4ED;
+  --must:#C94A63; --mustbg:#FBEDF0;
+  --rec:#A9772F; --recbg:#F8EFDF;
+  --opt:#6E7B8A; --optbg:#EDF1F5;
+  --font-display:"Zen Maru Gothic",sans-serif;
+  --font-body:"Zen Kaku Gothic New",sans-serif;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:var(--font-body);background:var(--base);color:var(--ink);
+  font-size:15.5px;line-height:1.85;-webkit-font-smoothing:antialiased}
+a{color:var(--accent-deep)}
+.wrap{max-width:980px;margin-inline:auto;padding-inline:22px}
+
+/* ===== ヘッダー ===== */
+header{background:linear-gradient(120deg,#fff,#E8F4ED 65%,#F8EFDF);
+  border-bottom:1px solid var(--line);position:sticky;top:0;z-index:30;backdrop-filter:blur(8px)}
+.head-in{display:flex;align-items:center;gap:18px;flex-wrap:wrap;padding:16px 0}
+.head-in .ttl{font-family:var(--font-display);font-weight:900;font-size:clamp(19px,2.6vw,26px);line-height:1.4}
+.head-in .ttl small{display:block;font-size:12.5px;font-weight:500;color:var(--ink-soft);letter-spacing:.04em}
+.head-tools{margin-left:auto;display:flex;gap:10px;flex-wrap:wrap}
+.tbtn{font-family:var(--font-display);font-weight:700;font-size:13.5px;border:1.5px solid var(--line);
+  background:#fff;color:var(--ink);border-radius:999px;padding:8px 18px;cursor:pointer;transition:.15s;text-decoration:none;display:inline-block}
+.tbtn:hover{transform:translateY(-2px);box-shadow:0 6px 14px rgb(51 48 44/.12)}
+.tbtn.print{border-color:var(--accent);color:var(--accent-deep)}
+
+/* 進捗バー */
+.progress-wrap{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:20}
+.progress-in{display:flex;align-items:center;gap:14px;padding:10px 0}
+.bar{flex:1;height:12px;border-radius:999px;background:var(--line2);overflow:hidden}
+.bar > i{display:block;height:100%;width:0;border-radius:999px;
+  background:linear-gradient(90deg,var(--ok),var(--gold));transition:width .4s ease}
+.progress-in b{font-family:var(--font-display);font-size:14px;white-space:nowrap}
+.progress-in b span{color:var(--ok)}
+
+/* ===== イントロ ===== */
+.lead{background:var(--paper);border:1px solid var(--line);border-radius:18px;
+  padding:24px 26px;margin:26px 0 8px;box-shadow:0 8px 22px rgb(51 48 44/.05)}
+.lead h2{font-family:var(--font-display);font-weight:900;font-size:20px;margin-bottom:8px}
+.lead p{font-size:14.5px;color:var(--ink-soft)}
+.lead .how{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin-top:16px}
+.lead .how div{background:var(--base);border-radius:12px;padding:12px 14px;font-size:13.5px}
+.lead .how b{font-family:var(--font-display);color:var(--accent-deep);display:block;margin-bottom:2px}
+
+/* 凡例 */
+.tag{font-family:var(--font-display);font-weight:700;font-size:12px;border-radius:999px;padding:3px 12px;white-space:nowrap}
+.tag.must{background:var(--mustbg);color:var(--must)}
+.tag.rec{background:var(--recbg);color:var(--rec)}
+.tag.opt{background:var(--optbg);color:var(--opt)}
+.tag.wife{background:var(--okbg);color:var(--ok)}
+.tag.husb{background:var(--optbg);color:var(--opt)}
+
+/* ===== セクション ===== */
+.block{background:var(--paper);border:1px solid var(--line);border-radius:18px;
+  margin:18px 0;overflow:hidden;box-shadow:0 8px 22px rgb(51 48 44/.05)}
+.block > h2{font-family:var(--font-display);font-weight:900;font-size:18.5px;
+  padding:18px 24px;display:flex;align-items:center;gap:12px;
+  background:linear-gradient(90deg,#E8F4ED,#fff);border-bottom:1px solid var(--line)}
+.block > h2 .n{font-family:var(--font-body);font-weight:700;font-size:14px;color:#fff;
+  background:var(--ok);min-width:30px;height:30px;border-radius:50%;
+  display:inline-flex;align-items:center;justify-content:center;flex:none}
+.block > h2 .mini{margin-left:auto;font-family:var(--font-body);font-weight:500;font-size:12.5px;color:var(--ink-soft)}
+.block .intro-row{padding:14px 24px 2px;font-size:13.5px;color:var(--ink-soft)}
+.block .intro-row + .intro-row{padding-top:4px}
+.list{padding:10px 24px 22px}
+
+/* チェック項目 */
+.item{display:flex;gap:14px;align-items:flex-start;padding:11px 0;border-bottom:1px dashed var(--line2)}
+.item:last-child{border-bottom:none}
+.item input[type=checkbox]{appearance:none;-webkit-appearance:none;flex:none;margin-top:3px;
+  width:22px;height:22px;border:2px solid var(--line);border-radius:7px;background:#fff;cursor:pointer;transition:.15s;position:relative}
+.item input[type=checkbox]:hover{border-color:var(--ok)}
+.item input[type=checkbox]:checked{background:var(--ok);border-color:var(--ok)}
+.item input[type=checkbox]:checked::after{content:"";position:absolute;left:6px;top:2px;
+  width:6px;height:11px;border:solid #fff;border-width:0 2.5px 2.5px 0;transform:rotate(42deg)}
+.item input[type=checkbox]:focus-visible{outline:3px solid var(--ok);outline-offset:2px}
+.item label{cursor:pointer;flex:1}
+.item .t{font-weight:700;font-family:var(--font-display)}
+.item .d{display:block;font-size:13px;color:var(--ink-soft);font-weight:400;line-height:1.7;margin-top:1px}
+.item input:checked + label .t{color:var(--ink-soft);text-decoration:line-through;text-decoration-color:var(--line)}
+.item .tag{align-self:flex-start;margin-top:2px}
+
+/* 表 */
+.table-scroll{overflow-x:auto;padding:6px 24px 24px}
+table.compare{width:100%;border-collapse:collapse;font-size:13.5px;min-width:640px}
+table.compare th,table.compare td{border:1px solid var(--line);padding:10px 12px;text-align:left;vertical-align:top}
+table.compare thead th{background:#E8F4ED;font-family:var(--font-display);font-weight:700}
+table.compare tbody th{background:var(--base);font-family:var(--font-display);white-space:nowrap}
+table.compare .key{color:var(--ok);font-weight:700}
+
+/* メモ欄 */
+.memo{padding:6px 24px 24px}
+.memo label{font-family:var(--font-display);font-weight:700;font-size:14px;display:block;margin-bottom:8px}
+.memo textarea{width:100%;min-height:96px;border:1.5px solid var(--line);border-radius:12px;
+  padding:12px 14px;font-family:var(--font-body);font-size:14px;line-height:1.8;resize:vertical;background:#FFFDFB}
+.memo textarea:focus{outline:none;border-color:var(--ok)}
+
+/* 記入行 */
+.decisions .row{display:grid;grid-template-columns:1fr;gap:8px;padding:12px 0;border-bottom:1px dashed var(--line2)}
+.decisions .row:last-child{border-bottom:none}
+.decisions .q{font-family:var(--font-display);font-weight:700}
+.decisions .q small{font-weight:500;color:var(--ink-soft);font-size:12.5px;margin-left:6px}
+.decisions input.fill{border:none;border-bottom:1.5px dashed var(--line);background:transparent;
+  font-family:var(--font-body);font-size:14px;padding:6px 4px;width:100%}
+.decisions input.fill:focus{outline:none;border-bottom-color:var(--ok)}
+.decisions select.pick{border:1.5px solid var(--line);border-radius:10px;background:#FFFDFB;
+  font-family:var(--font-body);font-size:14px;padding:8px 10px;max-width:360px}
+.decisions select.pick:focus{outline:none;border-color:var(--ok)}
+
+/* デザイン案リンク */
+.design-links{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:10px;padding:6px 24px 18px}
+.design-links a{display:flex;align-items:center;gap:10px;border:1.5px solid var(--line);border-radius:12px;
+  padding:10px 12px;text-decoration:none;color:var(--ink);background:#FFFDFB;font-size:13.5px;transition:.15s}
+.design-links a:hover{border-color:var(--ok);transform:translateY(-2px);box-shadow:0 6px 14px rgb(51 48 44/.10)}
+.design-links a b{font-family:var(--font-display);font-weight:900;font-size:18px;flex:none;width:34px;height:34px;
+  border-radius:10px;display:inline-flex;align-items:center;justify-content:center;color:#fff}
+
+/* ページ構成の3択 */
+.pgrow{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;padding:12px 0;border-bottom:1px dashed var(--line2)}
+.pgrow:last-child{border-bottom:none}
+.pgname{flex:1;min-width:230px}
+.pgname .t{font-weight:700;font-family:var(--font-display)}
+.pgname .d{display:block;font-size:12.5px;color:var(--ink-soft);line-height:1.6}
+.seg{display:flex;gap:6px;flex-wrap:wrap}
+.seg label{position:relative;border:1.5px solid var(--line);border-radius:999px;padding:5px 14px;
+  font-family:var(--font-display);font-weight:700;font-size:12.5px;color:var(--ink-soft);
+  background:#fff;cursor:pointer;transition:.15s;white-space:nowrap}
+.seg label:hover{border-color:var(--ink-soft)}
+.seg input[type=radio]{position:absolute;opacity:0;inset:0;cursor:pointer}
+.seg label:has(input:checked){color:#fff}
+.seg label.v-now:has(input:checked){background:var(--ok);border-color:var(--ok)}
+.seg label.v-later:has(input:checked){background:var(--rec);border-color:var(--rec)}
+.seg label.v-no:has(input:checked){background:var(--opt);border-color:var(--opt)}
+.seg label:has(input:focus-visible){outline:3px solid var(--ok);outline-offset:2px}
+
+/* 注意ボックス */
+.warn{margin:8px 24px 20px;border:1.5px solid #E9C7CE;background:var(--mustbg);border-radius:12px;
+  padding:14px 16px;font-size:13.5px}
+.warn b{font-family:var(--font-display);color:var(--must);display:block;margin-bottom:2px}
+
+footer{text-align:center;color:var(--ink-soft);font-size:12.5px;padding:30px 0 60px}
+footer .links{margin-bottom:10px}
+footer .links a{margin:0 8px}
+.reset{background:none;border:none;color:var(--ink-soft);text-decoration:underline;cursor:pointer;font-size:12.5px}
+
+/* ===== 印刷 ===== */
+@media print{
+  body{background:#fff;font-size:11.5px}
+  header,.progress-wrap,.head-tools{position:static}
+  .head-tools,.reset{display:none}
+  .block,.lead{box-shadow:none;break-inside:avoid;border-color:#ccc}
+  .item input[type=checkbox],.seg label{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  a{color:var(--ink)}
+}
+@media (max-width:560px){
+  .head-in .ttl{font-size:19px}
+  .block > h2{font-size:16px;padding:14px 16px}
+  .list,.intro-row,.memo,.table-scroll,.design-links{padding-inline:16px}
+  .warn{margin-inline:16px}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap head-in">
+    <div class="ttl">リニューアル ヒアリングシート
+      <small>fit's ハンモック&amp;フィットネス|打合せで決めること・宿題の整理</small>
+    </div>
+    <div class="head-tools">
+      <a class="tbtn" href="portal.html">← ポータルへ</a>
+      <button class="tbtn print" onclick="window.print()">🖨 印刷 / PDF保存</button>
+    </div>
+  </div>
+</header>
+
+<div class="progress-wrap">
+  <div class="wrap progress-in">
+    <span class="bar"><i id="barFill"></i></span>
+    <b><span id="doneCount">0</span> / <span id="totalCount">0</span> 完了</b>
+  </div>
+</div>
+
+<div class="wrap">
+
+  <div class="lead">
+    <h2>このシートの目的</h2>
+    <p>ホームページ作り直しの<b>「方向性の決定」と「宿題の割り振り」</b>を、打合せ1〜2回で終えるためのシートです。
+    アイデアを全部入れるのではなく、<b>初回リリースに入れるもの / 後回しにするもの</b>をここで線引きします。
+    ページや掲載要素の細かいチェックは <a href="fits-page-spec-checklist.html">サイト仕様チェックリスト</a> が担当。工程の詳しい段取りはリポジトリ内の ROADMAP.md にあります。</p>
+    <div class="how">
+      <div><b>自動保存</b>チェックと記入内容は、この端末のブラウザ内に自動保存されます。</div>
+      <div><b>事前準備</b>打合せ前に、各自スマホでデザイン案A〜Gを眺めて2〜3案に絞っておくとスムーズ。</div>
+      <div><b>担当ラベル</b><span class="tag wife">お店側</span> は妻(店舗)が、<span class="tag husb">制作側</span> は夫が持ち帰る宿題の目安です。</div>
+    </div>
+  </div>
+
+  <!-- ============ ① 進め方の全体像 ============ -->
+  <section class="block" data-block>
+    <h2><span class="n">1</span>進め方の全体像<span class="mini">いま何を決める段階か</span></h2>
+    <div class="intro-row">公開までは大きく7段階。このシートで決めるのは「Phase 1」の中身です。順番として大事なのは1点だけ:<b>今の制作会社への解約連絡は、新しいサイトが動いてから(Phase 5 の最後)</b>。</div>
+    <div class="table-scroll">
+      <table class="compare">
+        <thead><tr><th>Phase</th><th>やること</th><th>主担当</th></tr></thead>
+        <tbody>
+          <tr><th class="key">0</th><td>現状確認 — ドメイン・サーバー・契約・データの権利を業者に確認</td><td>夫</td></tr>
+          <tr><th class="key">1</th><td>要件すり合わせ — このシートでデザイン・ページ構成・宿題を決める</td><td>ふたり</td></tr>
+          <tr><th class="key">2</th><td>環境構築 — サーバーと WordPress の準備(仮URLで作業)</td><td>夫</td></tr>
+          <tr><th class="key">3</th><td>実装 — 選んだデザイン案をもとにページを制作、写真・原稿を反映</td><td>夫(+AI)</td></tr>
+          <tr><th class="key">4</th><td>レビュー — 仮URLをスマホで確認、文言・料金・法令チェック</td><td>ふたり</td></tr>
+          <tr><th class="key">5</th><td>公開 — ドメイン切替 → 動作確認 → <b>その後に</b>旧契約を解約</td><td>夫</td></tr>
+          <tr><th class="key">6</th><td>運用 — ブログ更新は妻、システム更新・バックアップは夫</td><td>ふたり</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="list" style="padding-top:0">
+      <div class="item"><input type="checkbox" id="ov1"><label for="ov1"><span class="t">全体の流れと役割分担をふたりで確認した</span><span class="d">「いつ頃公開したいか」の希望もこの時点でざっくり共有(確定は⑩で)。</span></label><span class="tag must">必須</span></div>
+    </div>
+  </section>
+
+  <!-- ============ ② 現行サイトの課題と要望 ============ -->
+  <section class="block" data-block>
+    <h2><span class="n">2</span>現行サイトの課題と要望<span class="mini">まず不満を全部出す</span></h2>
+    <div class="intro-row">最初に「今のサイトの困りごと」を全部書き出します。<b>この時点では取捨選択しない</b>(選ぶのは⑨の優先度付けで)。分かっている課題の筆頭は「エステの紹介が正式なページになっていない(ブログ記事があるだけ)」。</div>
+    <div class="list">
+      <div class="item"><input type="checkbox" id="is1"><label for="is1"><span class="t">エステが正式なサービスページ・メニューにない問題を確認した</span><span class="d">現行サイトではエステはブログ記事のみで、メニューからたどれない。新サイトではヨガと並ぶ主要ページに昇格させる。</span></label><span class="tag must">必須</span></div>
+      <div class="item"><input type="checkbox" id="is2"><label for="is2"><span class="t">現行サイトの「残したいところ」も挙げた</span><span class="d">全部を否定しない。使い続けたい写真・文章・ページがあればメモへ。</span></label><span class="tag rec">推奨</span></div>
+    </div>
+    <div class="memo"><label for="m-issues">今のサイトで困っていること・直したいこと(思いつくだけ)</label><textarea id="m-issues" placeholder="例:エステの説明ページがない / 料金が載っていない / スマホで見づらい / 更新を業者に頼むと時間とお金がかかる…"></textarea></div>
+    <div class="memo"><label for="m-goal">新しいサイトで一番実現したいこと(1つに絞ると強い)</label><textarea id="m-goal" placeholder="例:エステの体験予約(ホットペッパー)を増やしたい / ヨガの体験LINE予約を増やしたい…"></textarea></div>
+    <div class="memo"><label for="m-ref">参考にしたいサイト・好きな雰囲気(あれば)</label><textarea id="m-ref" placeholder="例:近隣サロンの◯◯のサイトの雰囲気が好き / Instagramで見かけた△△のような写真の使い方…"></textarea></div>
+  </section>
+
+  <!-- ============ ③ デザイン投票 ============ -->
+  <section class="block decisions" data-block>
+    <h2><span class="n">3</span>デザインを選ぶ<span class="mini">A〜Gから方向性を決定</span></h2>
+    <div class="intro-row">7案は<b>中身は同じで、見た目の方向性だけが違います</b>。それぞれの特徴は <a href="fits-page-spec-checklist.html">仕様チェックリスト⑩の早見表</a> 参照。「Cの世界観×Aの予約ボタン」のような いいとこ取り も可能です。</div>
+    <div class="design-links">
+      <a href="fits-top-design-a.html"><b style="background:#6A4A2E;">A</b>スタンダード</a>
+      <a href="fits-top-design-b.html"><b style="background:#A98B5F;">B</b>エレガント</a>
+      <a href="fits-top-design-c.html"><b style="background:#7E8A5A;">C</b>ナチュラル</a>
+      <a href="fits-top-design-d.html"><b style="background:#BA4632;">D</b>エディトリアル</a>
+      <a href="fits-top-design-e.html"><b style="background:#F26588;">E</b>パステル</a>
+      <a href="fits-top-design-f.html"><b style="background:#141310;color:#C8A96A;">F</b>ラグジュアリー</a>
+      <a href="fits-top-design-g.html"><b style="background:#E8657D;">G</b>ストーリー</a>
+    </div>
+    <div class="list" style="padding-top:0">
+      <div class="item"><input type="checkbox" id="dv1"><label for="dv1"><span class="t">ふたりとも、スマホで全案を見た</span><span class="d">お客様の大半はスマホ。第一印象は必ずスマホで。</span></label><span class="tag must">必須</span></div>
+      <div class="row"><span class="q">第1希望<small>ベースにする案</small></span>
+        <select class="pick" id="design1st">
+          <option value="">— 選択 —</option>
+          <option value="A">A案 スタンダード</option>
+          <option value="B">B案 エレガント</option>
+          <option value="C">C案 ナチュラル</option>
+          <option value="D">D案 エディトリアル</option>
+          <option value="E">E案 パステル</option>
+          <option value="F">F案 ラグジュアリー</option>
+          <option value="G">G案 ストーリー</option>
+        </select></div>
+      <div class="row"><span class="q">第2希望<small>迷ったときの比較用</small></span>
+        <select class="pick" id="design2nd">
+          <option value="">— 選択 —</option>
+          <option value="A">A案 スタンダード</option>
+          <option value="B">B案 エレガント</option>
+          <option value="C">C案 ナチュラル</option>
+          <option value="D">D案 エディトリアル</option>
+          <option value="E">E案 パステル</option>
+          <option value="F">F案 ラグジュアリー</option>
+          <option value="G">G案 ストーリー</option>
+        </select></div>
+    </div>
+    <div class="memo"><label for="m-design">感想・いいとこ取りメモ(この案のこの部分が好き、など)</label><textarea id="m-design" placeholder="例:ベースはC案。ファーストビューの雰囲気はB案、予約ボタンの目立ち方はA案がいい。Fはエステ単独ページの参考に…"></textarea></div>
+  </section>
+
+  <!-- ============ ④ ページ構成 ============ -->
+  <section class="block" data-block>
+    <h2><span class="n">4</span>ページ構成を決める<span class="mini">初回リリース / 後回し / 不要</span></h2>
+    <div class="intro-row">ページごとに3択で決めます。<b>「後回し」は悪いことではなく、早く公開するためのコツ</b>。公開後に足せます。各ページに載せる要素の詳細は <a href="fits-page-spec-checklist.html">仕様チェックリスト②③</a> で詰めます。</div>
+    <div class="list">
+      <div class="pgrow"><span class="pgname"><span class="t">トップページ</span><span class="d">全体の入口。ヨガ・エステ両方への分岐</span></span>
+        <span class="seg"><label class="v-now"><input type="radio" name="pg-top" value="now">初回リリース</label><label class="v-later"><input type="radio" name="pg-top" value="later">後回し</label><label class="v-no"><input type="radio" name="pg-top" value="no">不要</label></span></div>
+      <div class="pgrow"><span class="pgname"><span class="t">ハンモックヨガ 詳細</span><span class="d">特徴・レッスン4種・対象・持ち物</span></span>
+        <span class="seg"><label class="v-now"><input type="radio" name="pg-yoga" value="now">初回リリース</label><label class="v-later"><input type="radio" name="pg-yoga" value="later">後回し</label><label class="v-no"><input type="radio" name="pg-yoga" value="no">不要</label></span></div>
+      <div class="pgrow"><span class="pgname"><span class="t">健康エステ 詳細</span><span class="d">今回の作り直しの主目的。中身は⑤で決める</span></span>
+        <span class="seg"><label class="v-now"><input type="radio" name="pg-esthe" value="now">初回リリース</label><label class="v-later"><input type="radio" name="pg-esthe" value="later">後回し</label><label class="v-no"><input type="radio" name="pg-esthe" value="no">不要</label></span></div>
+      <div class="pgrow"><span class="pgname"><span class="t">料金ページ</span><span class="d">体験・通常・回数券。各詳細ページ内に書く形でも可</span></span>
+        <span class="seg"><label class="v-now"><input type="radio" name="pg-price" value="now">初回リリース</label><label class="v-later"><input type="radio" name="pg-price" value="later">後回し</label><label class="v-no"><input type="radio" name="pg-price" value="no">不要</label></span></div>
+      <div class="pgrow"><span class="pgname"><span class="t">スケジュール / 予約</span><span class="d">レッスン時間割と予約導線のまとめ</span></span>
+        <span class="seg"><label class="v-now"><input type="radio" name="pg-schedule" value="now">初回リリース</label><label class="v-later"><input type="radio" name="pg-schedule" value="later">後回し</label><label class="v-no"><input type="radio" name="pg-schedule" value="no">不要</label></span></div>
+      <div class="pgrow"><span class="pgname"><span class="t">アクセス / 店舗情報</span><span class="d">地図・駐車場・営業時間・電話</span></span>
+        <span class="seg"><label class="v-now"><input type="radio" name="pg-access" value="now">初回リリース</label><label class="v-later"><input type="radio" name="pg-access" value="later">後回し</label><label class="v-no"><input type="radio" name="pg-access" value="no">不要</label></span></div>
+      <div class="pgrow"><span class="pgname"><span class="t">お客様の声 / 実績</span><span class="d">掲載許可のとれた口コミが集まってから、でも可</span></span>
+        <span class="seg"><label class="v-now"><input type="radio" name="pg-voice" value="now">初回リリース</label><label class="v-later"><input type="radio" name="pg-voice" value="later">後回し</label><label class="v-no"><input type="radio" name="pg-voice" value="no">不要</label></span></div>
+      <div class="pgrow"><span class="pgname"><span class="t">スタッフ紹介</span><span class="d">顔写真・プロフィールの用意が前提</span></span>
+        <span class="seg"><label class="v-now"><input type="radio" name="pg-staff" value="now">初回リリース</label><label class="v-later"><input type="radio" name="pg-staff" value="later">後回し</label><label class="v-no"><input type="radio" name="pg-staff" value="no">不要</label></span></div>
+      <div class="pgrow"><span class="pgname"><span class="t">ブログ / お知らせ</span><span class="d">既存記事の扱いは⑥で決める</span></span>
+        <span class="seg"><label class="v-now"><input type="radio" name="pg-blog" value="now">初回リリース</label><label class="v-later"><input type="radio" name="pg-blog" value="later">後回し</label><label class="v-no"><input type="radio" name="pg-blog" value="no">不要</label></span></div>
+      <div class="pgrow"><span class="pgname"><span class="t">よくある質問(FAQ)</span><span class="d">「体がかたくても大丈夫?」など不安の先回り</span></span>
+        <span class="seg"><label class="v-now"><input type="radio" name="pg-faq" value="now">初回リリース</label><label class="v-later"><input type="radio" name="pg-faq" value="later">後回し</label><label class="v-no"><input type="radio" name="pg-faq" value="no">不要</label></span></div>
+      <div class="pgrow"><span class="pgname"><span class="t">お問い合わせフォーム</span><span class="d">LINE・電話以外の窓口</span></span>
+        <span class="seg"><label class="v-now"><input type="radio" name="pg-contact" value="now">初回リリース</label><label class="v-later"><input type="radio" name="pg-contact" value="later">後回し</label><label class="v-no"><input type="radio" name="pg-contact" value="no">不要</label></span></div>
+      <div class="pgrow"><span class="pgname"><span class="t">プライバシーポリシー</span><span class="d">フォーム・アクセス解析を使うなら必須</span></span>
+        <span class="seg"><label class="v-now"><input type="radio" name="pg-privacy" value="now">初回リリース</label><label class="v-later"><input type="radio" name="pg-privacy" value="later">後回し</label><label class="v-no"><input type="radio" name="pg-privacy" value="no">不要</label></span></div>
+      <div class="pgrow"><span class="pgname"><span class="t">会社概要</span><span class="d">現行サイトに有り。引き継ぐか判断</span></span>
+        <span class="seg"><label class="v-now"><input type="radio" name="pg-company" value="now">初回リリース</label><label class="v-later"><input type="radio" name="pg-company" value="later">後回し</label><label class="v-no"><input type="radio" name="pg-company" value="no">不要</label></span></div>
+      <div class="pgrow"><span class="pgname"><span class="t">利用規約</span><span class="d">現行サイトに有り。引き継ぐか判断</span></span>
+        <span class="seg"><label class="v-now"><input type="radio" name="pg-rule" value="now">初回リリース</label><label class="v-later"><input type="radio" name="pg-rule" value="later">後回し</label><label class="v-no"><input type="radio" name="pg-rule" value="no">不要</label></span></div>
+    </div>
+    <div class="memo"><label for="m-pages">ページ構成メモ(上記以外に欲しいページ・迷っている点)</label><textarea id="m-pages" placeholder="例:「初めての方へ」まとめページを検討 / 料金は各詳細ページ内に載せる方式にする…"></textarea></div>
+  </section>
+
+  <!-- ============ ⑤ エステページの中身 ============ -->
+  <section class="block" data-block>
+    <h2><span class="n">5</span>エステページに載せること<span class="mini">今回の主目的なので厚めに</span></h2>
+    <div class="intro-row">エステを「ブログ記事」から「正式なサービスページ」に昇格させるために、載せる情報を確定します。</div>
+    <div class="list">
+      <div class="item"><input type="checkbox" id="es1"><label for="es1"><span class="t">メニュー(コース)一覧と料金を書き出した</span><span class="d">コース名・内容・時間・税込料金。下のメモ欄に下書きでOK。</span></label><span class="tag must">必須</span><span class="tag wife">お店側</span></div>
+      <div class="item"><input type="checkbox" id="es2"><label for="es2"><span class="t">施術の流れ・所要時間を整理した</span><span class="d">カウンセリング→施術→アフター。初めての方の不安をなくす。</span></label><span class="tag must">必須</span><span class="tag wife">お店側</span></div>
+      <div class="item"><input type="checkbox" id="es3"><label for="es3"><span class="t">体験・初回オファーを決めた</span><span class="d">初回限定価格や体験コースの有無。予約の一番の後押しになる。</span></label><span class="tag rec">推奨</span><span class="tag wife">お店側</span></div>
+      <div class="item"><input type="checkbox" id="es4"><label for="es4"><span class="t">ホットペッパーの店舗URLを確認した</span><span class="d">エステ予約の主役。掲載中のメニュー・料金とサイトの記載を一致させる。</span></label><span class="tag must">必須</span><span class="tag wife">お店側</span></div>
+      <div class="item"><input type="checkbox" id="es5"><label for="es5"><span class="t">「アールグレー監修」の表記を確認した</span><span class="d">監修サロン名を新サイトに載せ続けてよいか、表記の仕方の希望はあるか。</span></label><span class="tag rec">推奨</span><span class="tag wife">お店側</span></div>
+      <div class="item"><input type="checkbox" id="es6"><label for="es6"><span class="t">写真・表現のルールを共有した</span><span class="d">ビフォーアフター写真や「痩せる」「治る」等の断定表現は薬機法・景表法に注意。効果は「サポート」「めざす」等の言い回しで、数字は根拠とセットで。</span></label><span class="tag must">必須</span></div>
+    </div>
+    <div class="memo"><label for="m-esthe">エステメニュー・料金の下書き</label><textarea id="m-esthe" placeholder="例:全身コース 60分 ◯◯円 / フェイシャル 40分 ◯◯円 / 初回体験 ◯◯円。高周波マシンの説明文は…"></textarea></div>
+  </section>
+
+  <!-- ============ ⑥ ブログ・更新運用 ============ -->
+  <section class="block" data-block>
+    <h2><span class="n">6</span>ブログと更新の運用<span class="mini">妻が自分で更新できる形に</span></h2>
+    <div class="intro-row">新サイトは WordPress にするので、<b>ブログ・お知らせは妻が管理画面から自分で投稿できます</b>(業者依頼が不要になる)。ここでは既存記事の扱いと、続け方を決めます。</div>
+    <div class="list">
+      <div class="pgrow"><span class="pgname"><span class="t">既存のブログ記事の扱い</span><span class="d">ヨガコラム・エステ・地域のカフェ紹介など。移す記事が多いほど移行作業は増える</span></span>
+        <span class="seg"><label class="v-now"><input type="radio" name="blog-migrate" value="all">全部移す</label><label class="v-later"><input type="radio" name="blog-migrate" value="pick">選んで移す</label><label class="v-no"><input type="radio" name="blog-migrate" value="none">移さない</label></span></div>
+      <div class="pgrow"><span class="pgname"><span class="t">地域情報(カフェ・ランチ等)の記事</span><span class="d">お店の人柄が伝わる反面、本業のヨガ・エステ情報が埋もれない工夫(カテゴリ分け)が必要</span></span>
+        <span class="seg"><label class="v-now"><input type="radio" name="blog-local" value="continue">続ける</label><label class="v-later"><input type="radio" name="blog-local" value="reduce">頻度を下げる</label><label class="v-no"><input type="radio" name="blog-local" value="stop">やめる</label></span></div>
+      <div class="item"><input type="checkbox" id="bl1"><label for="bl1"><span class="t">更新の担当と頻度を決めた</span><span class="d">例:お知らせ=妻・随時、ブログ=妻・週1、システム更新・バックアップ=夫・月1。</span></label><span class="tag must">必須</span></div>
+      <div class="item"><input type="checkbox" id="bl2"><label for="bl2"><span class="t">カテゴリ案を決めた</span><span class="d">例:お知らせ / ヨガコラム / エステ / 多治見の街。カテゴリがあると地域記事が本業情報に混ざらない。</span></label><span class="tag rec">推奨</span></div>
+    </div>
+    <div class="memo"><label for="m-blog">運用メモ(担当・頻度・カテゴリ・移行したい記事)</label><textarea id="m-blog" placeholder="例:お知らせとブログは妻が投稿。カテゴリは4つ。カフェ記事は人気なので続けるが「多治見の街」カテゴリに分ける…"></textarea></div>
+  </section>
+
+  <!-- ============ ⑦ 素材の宿題 ============ -->
+  <section class="block decisions" data-block>
+    <h2><span class="n">7</span>素材の宿題<span class="mini">担当と締切をその場で決める</span></h2>
+    <div class="intro-row">デザイン案の写真は<b>すべて借り物のフリー素材</b>なので、公開までに自店の写真へ総入れ替えが必要です。素材の詳しい一覧は <a href="fits-page-spec-checklist.html">仕様チェックリスト⑥</a>。ここでは「誰が・いつまでに」だけ決めます。</div>
+    <div class="list" style="padding-top:6px">
+      <div class="row"><span class="q">写真撮影(店内・レッスン・エステ・スタッフ)<small>担当と予定日</small></span><input class="fill" id="hw-photo" placeholder="例:7月中旬のレッスン日に妻がスマホで撮影。ヒーロー用は明るい昼間に"></div>
+      <div class="row"><span class="q">ロゴデータ(背景透過)<small>入手先</small></span><input class="fill" id="hw-logo" placeholder="例:業者に元データを依頼 / 見つからなければ作り直し"></div>
+      <div class="row"><span class="q">各サービスの説明原稿<small>担当と締切</small></span><input class="fill" id="hw-copy" placeholder="例:妻が箇条書きで用意 → 夫がAIで文章化 → 妻が最終確認"></div>
+      <div class="row"><span class="q">料金表(ヨガ・エステとも/税込)<small>担当と締切</small></span><input class="fill" id="hw-price" placeholder="例:妻が◯/◯までに確定版を用意"></div>
+      <div class="row"><span class="q">お客様の声(掲載許可つき)<small>何件・いつまで</small></span><input class="fill" id="hw-voice" placeholder="例:常連さん3名に許可をもらう。年代とサービス名も添えて"></div>
+      <div class="row"><span class="q">「改善率92%」「★5.0」の根拠<small>出せるか確認</small></span><input class="fill" id="hw-stats" placeholder="例:集計方法を確認。根拠が示せなければ新サイトには載せない"></div>
+      <div class="row"><span class="q">LINE友だち追加URL / QR<small>ヨガ予約の主役</small></span><input class="fill" id="hw-line" placeholder="例:LINE公式アカウントの管理画面から取得(妻)"></div>
+      <div class="row"><span class="q">ホットペッパー店舗URL<small>エステ予約の主役</small></span><input class="fill" id="hw-hpb" placeholder="例:掲載ページのURLを控える(妻)"></div>
+      <div class="row"><span class="q">Instagram アカウントURL<small>使うなら</small></span><input class="fill" id="hw-insta" placeholder="例:@◯◯◯。トップに埋め込むかリンクのみかも決める"></div>
+      <div class="row"><span class="q">電話番号 0120-890-525 の確認<small>実番号か・今後も使うか</small></span><input class="fill" id="hw-tel" placeholder="例:実番号であることを確認済み / 固定電話に変更 など"></div>
+    </div>
+  </section>
+
+  <!-- ============ ⑧ 契約・環境の確認 ============ -->
+  <section class="block" data-block>
+    <h2><span class="n">8</span>今の業者・契約まわりの確認<span class="mini">制作側(夫)の宿題</span></h2>
+    <div class="intro-row">現行サイトは外注管理のため、<b>何が業者名義になっているか</b>を確認しないと安全に乗り換えられません。妻からは「業者との窓口が誰か・連絡手段」を聞いておきます。</div>
+    <div class="warn"><b>⚠ いちばん大事な順番</b>解約の連絡は、新サイトがドメイン(fits-fitness.com)で動くのを確認してから。先に解約すると、ドメインごと使えなくなる恐れがあります。</div>
+    <div class="list">
+      <div class="item"><input type="checkbox" id="ct1"><label for="ct1"><span class="t">ドメイン fits-fitness.com の名義を確認した</span><span class="d">whois で確認 → 業者名義なら移管(またはDNS変更)の可否と手数料を業者に確認。</span></label><span class="tag must">必須</span><span class="tag husb">制作側</span></div>
+      <div class="item"><input type="checkbox" id="ct2"><label for="ct2"><span class="t">サーバー契約の名義・月額・解約予告期間を確認した</span><span class="d">「◯ヶ月前までに通知」等の条件と違約金の有無。</span></label><span class="tag must">必須</span><span class="tag husb">制作側</span></div>
+      <div class="item"><input type="checkbox" id="ct3"><label for="ct3"><span class="t">写真・原稿の著作権(新サイトでの再利用可否)を確認した</span><span class="d">業者撮影の写真を使い続けたい場合は特に。ダメなら撮り直し前提に。</span></label><span class="tag rec">推奨</span><span class="tag husb">制作側</span></div>
+      <div class="item"><input type="checkbox" id="ct4"><label for="ct4"><span class="t">現行サイトのCMSとデータ引き渡しの可否を確認した</span><span class="d">WordPress なら記事のエクスポート(WXR)を依頼できるとブログ移行が楽。</span></label><span class="tag rec">推奨</span><span class="tag husb">制作側</span></div>
+      <div class="item"><input type="checkbox" id="ct5"><label for="ct5"><span class="t">@fits-fitness.com のメールを使っているか確認した</span><span class="d">使っていればメールの移行計画も必要(予約通知の受信先など)。</span></label><span class="tag must">必須</span><span class="tag wife">お店側</span></div>
+      <div class="item"><input type="checkbox" id="ct6"><label for="ct6"><span class="t">Googleビジネスプロフィール等のアカウント所在を確認した</span><span class="d">ビジネスプロフィール・アナリティクス・Search Console を誰が管理しているか。</span></label><span class="tag rec">推奨</span><span class="tag husb">制作側</span></div>
+      <div class="item"><input type="checkbox" id="ct7"><label for="ct7"><span class="t">用意済み「WordPressアカウント」の形態を確認した</span><span class="d">WordPress.com か、レンタルサーバー型か。独自テーマを使うなら レンタルサーバー+WordPress(月1,000円前後)が割安・自由。</span></label><span class="tag must">必須</span><span class="tag husb">制作側</span></div>
+      <div class="item"><input type="checkbox" id="ct8"><label for="ct8"><span class="t">現行サイト全ページの控え(スクショ・文章・写真)を取った</span><span class="d">解約後は見られなくなる前提で、先にバックアップ。</span></label><span class="tag must">必須</span><span class="tag husb">制作側</span></div>
+    </div>
+    <div class="memo"><label for="m-contract">確認結果メモ(名義・金額・期限・業者の回答)</label><textarea id="m-contract" placeholder="例:ドメインは業者名義 → 移管可・手数料◯円 / サーバー解約は1ヶ月前通知 / 写真は再利用OK…"></textarea></div>
+  </section>
+
+  <!-- ============ ⑨ 優先度付け ============ -->
+  <section class="block" data-block>
+    <h2><span class="n">9</span>優先度を決める<span class="mini">全部入れないための枠</span></h2>
+    <div class="intro-row">②で出した要望と④⑤の決定を、4つの箱に仕分けます。<b>「今回はやらない」を決めることが、早くて良い公開への近道</b>です。迷ったら Should へ。</div>
+    <div class="memo"><label for="m-must">Must — これがないと公開しない(最小限)</label><textarea id="m-must" placeholder="例:エステの正式ページ / 料金の明記 / スマホで見やすい / LINE・ホットペッパーへの予約導線"></textarea></div>
+    <div class="memo"><label for="m-should">Should — 公開後なるべく早く(1〜2ヶ月以内)</label><textarea id="m-should" placeholder="例:お客様の声 / FAQ / スタッフ紹介(写真が撮れ次第)"></textarea></div>
+    <div class="memo"><label for="m-could">Could — 余裕があれば・様子を見て</label><textarea id="m-could" placeholder="例:Instagram埋め込み / 初めての方へまとめページ"></textarea></div>
+    <div class="memo"><label for="m-wont">Won't — 今回はやらないと決めたこと</label><textarea id="m-wont" placeholder="例:オンライン決済 / 会員専用ページ / 多言語対応"></textarea></div>
+  </section>
+
+  <!-- ============ ⑩ 決定事項サマリー ============ -->
+  <section class="block decisions" data-block>
+    <h2><span class="n">10</span>決定事項サマリー<span class="mini">打合せの最後に記入</span></h2>
+    <div class="list" style="padding-top:6px">
+      <div class="row"><span class="q">採用するデザイン案</span><input class="fill" id="sum-design" placeholder="例:C案ベース + A案の予約ボタン"></div>
+      <div class="row"><span class="q">初回リリースのページ構成</span><input class="fill" id="sum-pages" placeholder="例:トップ/ヨガ/エステ/料金/アクセス/お問い合わせ/ポリシー の7ページ"></div>
+      <div class="row"><span class="q">公開希望日(ざっくりでOK)</span><input class="fill" id="sum-launch" placeholder="例:◯月中旬。エステのキャンペーンに間に合わせたい 等"></div>
+      <div class="row"><span class="q">次回打合せ(細部を詰める回)の予定</span><input class="fill" id="sum-next" placeholder="例:◯/◯ 仕様チェックリスト③⑤を使ってトップの要素と予約導線を確定"></div>
+    </div>
+    <div class="memo"><label for="m-summary">その他決めたこと・持ち越したこと</label><textarea id="m-summary" placeholder="打合せの締めに、決まったこと・保留にしたことを書き残す"></textarea></div>
+  </section>
+
+  <footer>
+    <div class="links">
+      <a href="portal.html">デザイン案ポータル</a>|<a href="fits-page-spec-checklist.html">サイト仕様チェックリスト</a>
+    </div>
+    <p>fit's ハンモック&amp;フィットネス リニューアル ヒアリングシート</p>
+    <p style="margin-top:6px"><button class="reset" id="resetBtn">入力内容をすべてリセット</button></p>
+  </footer>
+</div>
+
+<script>
+/* ------------------------------------------------------------
+   入力(チェック・3択・選択・メモ)を localStorage に自動保存・復元。
+   保存先キーは要素の id(ラジオは name)。仕様チェックリストと同方式。
+------------------------------------------------------------ */
+(function(){
+  var KEY = 'fits-hearing-sheet-v1';
+  var store = {};
+  try { store = JSON.parse(localStorage.getItem(KEY) || '{}'); } catch(e){ store = {}; }
+
+  function save(){ try { localStorage.setItem(KEY, JSON.stringify(store)); } catch(e){} }
+
+  // チェックボックス・テキスト・セレクト(id 単位)
+  var fields = document.querySelectorAll('input[type=checkbox], textarea, input.fill, select.pick');
+  fields.forEach(function(el){
+    var id = el.id; if(!id) return;
+    if(el.type === 'checkbox'){
+      if(store[id] === true) el.checked = true;
+      el.addEventListener('change', function(){ store[id] = el.checked; save(); updateProgress(); });
+    } else {
+      if(typeof store[id] === 'string') el.value = store[id];
+      var ev = (el.tagName === 'SELECT') ? 'change' : 'input';
+      el.addEventListener(ev, function(){ store[id] = el.value; save(); });
+    }
+  });
+
+  // ラジオ(name 単位)
+  var radios = document.querySelectorAll('input[type=radio]');
+  radios.forEach(function(el){
+    var name = el.name; if(!name) return;
+    if(store[name] === el.value) el.checked = true;
+    el.addEventListener('change', function(){ if(el.checked){ store[name] = el.value; save(); } });
+  });
+
+  // 進捗(チェックボックスの完了数)
+  var checks = document.querySelectorAll('input[type=checkbox]');
+  var barFill = document.getElementById('barFill');
+  var doneCount = document.getElementById('doneCount');
+  var totalCount = document.getElementById('totalCount');
+  totalCount.textContent = checks.length;
+  function updateProgress(){
+    var done = 0;
+    checks.forEach(function(c){ if(c.checked) done++; });
+    doneCount.textContent = done;
+    barFill.style.width = (checks.length ? (done/checks.length*100) : 0) + '%';
+  }
+  updateProgress();
+
+  // リセット
+  document.getElementById('resetBtn').addEventListener('click', function(){
+    if(!confirm('入力したチェックとメモをすべて消去します。よろしいですか?')) return;
+    store = {}; save();
+    fields.forEach(function(el){ if(el.type==='checkbox') el.checked=false; else el.value=''; });
+    radios.forEach(function(el){ el.checked = false; });
+    updateProgress();
+  });
+})();
+</script>
+</body>
+</html>
